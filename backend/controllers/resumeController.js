@@ -1,4 +1,3 @@
-// controllers/resumeController.js
 // req.candidate is set by the attachCandidate middleware (see routes).
 const fs = require("fs");
 const path = require("path");

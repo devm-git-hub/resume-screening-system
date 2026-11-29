@@ -6,8 +6,18 @@ import { Trash2, Loader2 } from "lucide-react";
  *   open:      show / hide
  *   onConfirm: async function; return true when it worked (the dialog then closes)
  *   onClose:   hide the dialog
+ *   icon / busyText: optional, default to the delete look
  */
-export default function ConfirmDialog({ open, title, message, confirmText = "Delete", onConfirm, onClose }) {
+export default function ConfirmDialog({
+  open,
+  title,
+  message,
+  confirmText = "Delete",
+  busyText = "Deleting...",
+  icon: Icon = Trash2,
+  onConfirm,
+  onClose,
+}) {
   const [busy, setBusy] = useState(false);
   if (!open) return null;
 
@@ -32,7 +42,7 @@ export default function ConfirmDialog({ open, title, message, confirmText = "Del
       >
         <div className="flex items-center gap-3 mb-3">
           <div className="p-2.5 rounded-xl bg-rose-50 text-rose-600 dark:bg-rose-950 dark:text-rose-400">
-            <Trash2 size={20} />
+            <Icon size={20} />
           </div>
           <h3 className="text-lg font-semibold">{title}</h3>
         </div>
@@ -53,7 +63,7 @@ export default function ConfirmDialog({ open, title, message, confirmText = "Del
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-white bg-rose-600 hover:bg-rose-700 disabled:opacity-60"
           >
             {busy && <Loader2 size={16} className="animate-spin" />}
-            {busy ? "Deleting..." : confirmText}
+            {busy ? busyText : confirmText}
           </button>
         </div>
       </div>

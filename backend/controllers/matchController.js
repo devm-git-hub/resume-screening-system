@@ -1,4 +1,3 @@
-// controllers/matchController.js
 const Job = require("../models/Job");
 const Resume = require("../models/Resume");
 const MatchScore = require("../models/MatchScore");

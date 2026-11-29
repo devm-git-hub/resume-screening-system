@@ -25,6 +25,7 @@ import CandidateSearch from "./pages/CandidateSearch";
 import Analytics from "./pages/Analytics";
 
 import AdminDashboard from "./pages/AdminDashboard";
+import AdminUsers from "./pages/AdminUsers";
 
 // "/" never shows the login page: logged-in users go to their own dashboard,
 // guests see the dashboard shell (Navbar shows the Login button).
@@ -78,6 +79,7 @@ export default function App() {
 
       <Route path="/admin" element={<RoleLayout role="admin" />}>
         <Route path="dashboard" element={<AdminDashboard />} />
+        <Route path="users" element={<AdminUsers />} />
         <Route path="candidates" element={<CandidateSearch />} />
         <Route path="jobs" element={<JobsList />} />
       </Route>

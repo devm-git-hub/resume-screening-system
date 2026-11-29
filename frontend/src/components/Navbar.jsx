@@ -3,7 +3,7 @@ import { NavLink, Link, useNavigate, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import {
   Home, Briefcase, Target, FileText, UploadCloud, Users, BarChart3,
-  Bell, ChevronDown, LogOut, Sun, Moon, Menu, X,
+  Bell, ChevronDown, LogOut, Sun, Moon, Menu, X, ShieldCheck,
 } from "lucide-react";
 import AnimatedLogo from "./AnimatedLogo";
 import { logout } from "../redux/slices/authSlice";
@@ -27,6 +27,7 @@ const NAV_LINKS = {
   ],
   admin: [
     { to: "/admin/dashboard", label: "Home", icon: Home },
+    { to: "/admin/users", label: "Users", icon: ShieldCheck },
     { to: "/admin/candidates", label: "Candidates", icon: Users },
     { to: "/admin/jobs", label: "Jobs", icon: Briefcase },
   ],

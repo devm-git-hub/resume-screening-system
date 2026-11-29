@@ -5,6 +5,11 @@ const Candidate = require("../models/Candidate");
 const Recruiter = require("../models/Recruiter");
 const { generateAccessToken, generateRefreshToken } = require("../utils/generateToken");
 
+// Roles a person may pick when signing up. "admin" can NEVER be self-registered.
+const SIGNUP_ROLES = ["candidate", "recruiter"];
+
+const DEACTIVATED_MESSAGE = "Your account has been deactivated. Please contact an administrator.";
+
 const sendAuthResponse = (res, status, message, user) =>
   res.status(status).json({
     success: true,
@@ -23,6 +28,9 @@ const register = async (req, res, next) => {
 
     if (!name || !email || !password || !role) {
       return res.status(400).json({ success: false, message: "name, email, password, role are required" });
+    }
+    if (!SIGNUP_ROLES.includes(role)) {
+      return res.status(400).json({ success: false, message: "role must be candidate or recruiter" });
     }
     if (role === "recruiter" && !companyName) {
       return res.status(400).json({ success: false, message: "companyName is required for recruiters" });
@@ -55,6 +63,11 @@ const login = async (req, res, next) => {
       return res.status(401).json({ success: false, message: "Invalid email or password" });
     }
 
+    // checked AFTER the password so the status isn't revealed to strangers
+    if (user.isActive === false) {
+      return res.status(403).json({ success: false, message: DEACTIVATED_MESSAGE });
+    }
+
     user.lastLogin = new Date();
     await user.save();
 
@@ -78,7 +91,10 @@ const refresh = async (req, res) => {
     }
     const decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
     const user = await User.findById(decoded.id);
-    if (!user) return res.status(401).json({ success: false, message: "Invalid refresh token" });
+    // a deactivated (or deleted) user can't get a new access token
+    if (!user || user.isActive === false) {
+      return res.status(401).json({ success: false, message: "Invalid refresh token" });
+    }
 
     res.status(200).json({ success: true, data: { accessToken: generateAccessToken(user) } });
   } catch (error) {

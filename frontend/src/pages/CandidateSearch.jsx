@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from "react";
-import { Search } from "lucide-react";
+import { Search, Eye } from "lucide-react";
 import api from "../services/api";
 import DataTable from "../components/DataTable";
+import ResumeViewer from "../components/ResumeViewer";
 
 export default function CandidateSearch() {
   const [filters, setFilters] = useState({ search: "", skills: "", minExperience: "" });
   const [candidates, setCandidates] = useState([]);
   const [pagination, setPagination] = useState({});
   const [loading, setLoading] = useState(false);
+  const [viewing, setViewing] = useState(null); // { id, title } while the viewer is open
 
   const fetchCandidates = async (page = 1) => {
     setLoading(true);
@@ -27,6 +29,22 @@ export default function CandidateSearch() {
     { key: "email", label: "Email", render: (row) => row.user?.email },
     { key: "experience", label: "Experience", render: (row) => `${row.totalExperienceYears || 0} yrs` },
     { key: "skills", label: "Skills", render: (row) => (row.skills || []).slice(0, 4).join(", ") },
+    {
+      key: "resume",
+      label: "Resume",
+      render: (row) => {
+        const resumeId = row.activeResume?._id || row.activeResume;
+        if (!resumeId) return <span className="text-xs text-gray-400">No resume</span>;
+        return (
+          <button
+            onClick={() => setViewing({ id: resumeId, title: `${row.user?.name || "Candidate"} · resume` })}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800"
+          >
+            <Eye size={14} /> View
+          </button>
+        );
+      },
+    },
   ];
 
   return (
@@ -62,6 +80,8 @@ export default function CandidateSearch() {
       </div>
 
       <DataTable columns={columns} rows={candidates} pagination={pagination} onPageChange={fetchCandidates} />
+
+      <ResumeViewer resume={viewing} onClose={() => setViewing(null)} />
     </div>
   );
 }

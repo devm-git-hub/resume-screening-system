@@ -1,42 +1,6 @@
-// import React, { useEffect, useState } from "react";
-// import { Users, Briefcase, FileText, TrendingUp } from "lucide-react";
-// import api from "../services/api";
-// import DashboardCard from "../components/DashboardCard";
-
-// export default function AdminDashboard() {
-//   const [overview, setOverview] = useState(null);
-
-//   useEffect(() => {
-//     api.get("/analytics/overview").then((res) => setOverview(res.data.data));
-//   }, []);
-
-//   return (
-//     <div className="space-y-6">
-//       <div>
-//         <h1 className="text-2xl font-bold">Admin Panel</h1>
-//         <p className="text-gray-500 text-sm">System-wide overview and management.</p>
-//       </div>
-
-//       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-//         <DashboardCard title="Total Jobs" value={overview?.totalJobs ?? "—"} icon={Briefcase} accent="indigo" />
-//         <DashboardCard title="Total Candidates" value={overview?.totalCandidates ?? "—"} icon={Users} accent="green" />
-//         <DashboardCard title="Parsed Resumes" value={overview?.totalResumes ?? "—"} icon={FileText} accent="amber" />
-//         <DashboardCard title="Applications" value={overview?.totalApplications ?? "—"} icon={TrendingUp} accent="rose" />
-//       </div>
-
-//       <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6">
-//         <h2 className="font-semibold mb-2">System Management</h2>
-//         <p className="text-sm text-gray-500">
-//           Use the sidebar to manage candidates and jobs across the platform. Role-based access control (RBAC)
-//           restricts recruiters and candidates to their own data; only admins can view/manage all records.
-//         </p>
-//       </div>
-//     </div>
-//   );
-// }
-
-
 import React from "react";
+import { Link } from "react-router-dom";
+import { ShieldCheck } from "lucide-react";
 import OverviewCards from "../components/OverviewCards";
 import Card from "../components/Card";
 
@@ -50,12 +14,24 @@ export default function AdminDashboard() {
 
       <OverviewCards lastCard="applications" />
 
-      <Card padding="p-6">
-        <h2 className="font-semibold mb-2">System Management</h2>
-        <p className="text-sm text-gray-500">
-          Use the sidebar to manage candidates and jobs across the platform. Role-based access control (RBAC)
-          restricts recruiters and candidates to their own data; only admins can view/manage all records.
-        </p>
+      <Card padding="p-6" className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <div className="p-3 rounded-xl bg-primary-50 text-primary-600 dark:bg-primary-950 dark:text-primary-400">
+            <ShieldCheck size={22} />
+          </div>
+          <div>
+            <h2 className="font-semibold">User management</h2>
+            <p className="text-sm text-gray-500">
+              See every candidate and recruiter account, filter by role, and deactivate or reactivate users.
+            </p>
+          </div>
+        </div>
+        <Link
+          to="/admin/users"
+          className="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium"
+        >
+          Manage users
+        </Link>
       </Card>
     </div>
   );

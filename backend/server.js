@@ -1,4 +1,3 @@
-// server.js
 // Entry point for the Resume Screening & Job Matching backend API.
 
 require("dotenv").config();
@@ -19,6 +18,7 @@ const jobRoutes = require("./routes/jobRoutes");
 const matchRoutes = require("./routes/matchRoutes");
 const candidateRoutes = require("./routes/candidateRoutes");
 const analyticsRoutes = require("./routes/analyticsRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 
 connectDB();
 
@@ -51,6 +51,7 @@ app.use("/api/jobs", jobRoutes);
 app.use("/api/matches", matchRoutes);
 app.use("/api/candidates", candidateRoutes);
 app.use("/api/analytics", analyticsRoutes);
+app.use("/api/admin", adminRoutes);
 
 // ---- Error Handling ----
 app.use(notFound);
